@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración · Intecap</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen bg-slate-950 text-white">
+  <nav class="border-b border-slate-800 bg-slate-950/70 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto p-4 flex items-center justify-between">
+      <div class="font-extrabold text-lg"><a class="text-cyan-400" href="/dashboard.html">Intecap</a> • Admin</div>
+      <div class="flex items-center gap-3"><a class="hover:underline" href="/dashboard.html">Dashboard</a></div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto p-6">
+    <div class="flex gap-2 mb-4">
+      <button id="tabAulas" class="px-4 py-2 rounded-xl bg-cyan-700">Aulas</button>
+      <button id="tabRecursos" class="px-4 py-2 rounded-xl bg-slate-800">Recursos</button>
+    </div>
+
+    <section id="panelAulas" class="space-y-4">
+      <div class="rounded-2xl p-4 bg-slate-900/60 border border-slate-800">
+        <h3 class="text-lg font-semibold mb-3">Agregar Aula</h3>
+        <form id="roomForm" class="grid md:grid-cols-4 gap-3">
+          <input id="roomName" placeholder="Nombre" class="rounded-xl px-3 py-2 bg-slate-800 border border-slate-700 md:col-span-2" required />
+          <input id="roomModule" placeholder="Módulo" class="rounded-xl px-3 py-2 bg-slate-800 border border-slate-700" required />
+          <input id="roomColor" type="color" value="#22c55e" class="rounded-xl px-3 py-2 bg-slate-800 border border-slate-700" title="Color del aula"/>
+          <button class="bg-lime-600 hover:bg-lime-500 rounded-xl px-4 py-2 md:col-span-4">Crear Aula</button>
+        </form>
+      </div>
+      <div class="rounded-2xl p-4 bg-slate-900/60 border border-slate-800">
+        <h3 class="text-lg font-semibold mb-3">Listado de Aulas</h3>
+        <div id="roomList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <section id="panelRecursos" class="space-y-4 hidden">
+      <div class="rounded-2xl p-4 bg-slate-900/60 border border-slate-800">
+        <h3 class="text-lg font-semibold mb-3">Agregar Recurso</h3>
+        <form id="resForm" class="grid md:grid-cols-5 gap-3">
+          <input id="resType" placeholder="Tipo (p.ej., Proyector)" class="rounded-xl px-3 py-2 bg-slate-800 border border-slate-700 md:col-span-2" required />
+          <input id="resCode" placeholder="Código" class="rounded-xl px-3 py-2 bg-slate-800 border border-slate-700" required />
+          <select id="resRoom" class="rounded-xl px-3 py-2 bg-slate-800 border border-slate-700" required></select>
+          <button class="bg-cyan-700 hover:bg-cyan-600 rounded-xl px-4 py-2 md:col-span-5">Agregar Recurso</button>
+        </form>
+      </div>
+      <div class="rounded-2xl p-4 bg-slate-900/60 border border-slate-800">
+        <h3 class="text-lg font-semibold mb-3">Listado de Recursos</h3>
+        <div id="resList" class="space-y-2"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="./toast.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>
